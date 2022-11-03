@@ -1,103 +1,15 @@
-We first start with points of the form $(x_i, y_i)$. Define our line of best fit as $\hat{Y_i}=a+Bx_i$ and start by minimizing the error function for $\hat{Y_i}$ called $S$:
-
-$$S=\sum_{i=1}^{n}(y_i-\hat{Y_i})^{2}=\sum_{i=1}^{n}(y_i-a-Bx_i)^{2}$$
-
-To minimize $S$, we must find where the partial derivatives $\frac{\partial S}{\partial a}$ and $\frac{\partial S}{\partial b}$ are equal to 0.
-
-Taking the partial derivatives and setting to zero: 
-
-$$\frac{\partial S}{\partial a}=-2\sum_{i=1}^{n}(y_i-a-Bx_i)=0$$
-
-$$\sum_{i=1}^{n}(y_i-a-Bx_i)=0$$
-
-$$\sum_{i=1}^{n}(y_i)-\sum_{i=1}^{n}(a)-\sum_{i=1}^{n}(Bx_i)=0$$
-
-$$\sum_{i=1}^{n}(y_i)-na-\sum_{i=1}^{n}(Bx_i)=0$$
-
-$$a=\frac{\sum_{i=1}^{n}(y_i-Bx_i)}{n}$$
-
-$$a=\overline{Y}-B\overline{X}$$
-
-After solving for the coefficient a, we now focus on setting $\frac{\partial S}{\partial B}=0$:
-
-$$\frac{\partial S}{\partial B}=-2\sum_{i=1}^{n}x_i(y_i-a-Bx_i)=0$$
-
-$$\sum_{i=1}^{n}x_i(y_i-a-Bx_i)=\sum_{i=1}^{n}(x_iy_i-x_ia-B{x_i}^2)=0$$
-
-Subbing our value found for a into the above equation and solving for $B$:
-
-$$\sum_{i=1}^{n}(x_iy_i-x_i(\overline{Y}-B\overline{X})-B{x_i}^2)=0$$
-
-$$\sum_{i=1}^{n}(x_iy_i-x_i\overline{Y}+B\overline{X}x_i-B{x_i}^2)=0$$
-
-$$\sum_{i=1}^{n}(x_iy_i-x_i\overline{Y})+\sum_{i=1}^{n}(x_iB\overline{X}-B{x_i}^2)=0$$
-
-$$B=\frac{\sum_{i=1}^{n}(x_iy_i-x_i\overline{Y})}{\sum_{i=1}^{n}({x_i}^2-x_i\overline{X})}$$
-
-Note that the average of a number can be simply calculated as:
-
-$$\overline{Y}=\frac{\sum_{i=1}^{n}y_i}{n}$$ and likewise for $\overline{X}$.
-
-Multiplying $B$ by n and subbing into our equation for $a$:
-
-$$a=\frac{\sum_{i=1}^{n}y_i}{n}-\left(\frac{n\sum_{i=1}^{n}x_iy_i-\sum_{i=1}^{n}x_i\sum_{i=1}^{n}y_i}{n\sum_{i=1}^{n}{x_i}^2-\left(\sum_{i=1}^{n}x_i\right)^2}\right)*\frac{\sum_{i=1}^{n}x_i}{n}=\frac{\sum_{i=1}^{n}{x_i}^2-\left(\sum_{i=1}^{n}{x_i}\right)^2\sum_{i=1}^{n}y_i}{n\sum_{i=1}^{n}{x_i}^2-\left(\sum_{i=1}^{n}x_i\right)^2}$$
-
-We now have both $a$ and $B$ in terms of $y_i$ and $x_i$. Plugging the values of $a$ and $B$ back into the equation we have for line of best fit $\hat{Y_i}=a+Bx_i$, we have our linear regression equation for order 1.
-
-We now use the same steps to derive the regression equation for polynomials with orders higher than 1. Starting with the quadratic equation $y=ax^2+bx+c$, we minimize just as before:
-
-$$S=\sum_{i=1}^{n}(y_i-(a{x_i}^2+bx_i+c))^2=\sum_{i=1}^{n}(a{x_i}^2+bx_i+c-y_i)^2$$ and take the partials $\frac{\partial S}{\partial a}$, $\frac{\partial S}{\partial b}$, $\frac{\partial S}{\partial c}$ and setting to 0:
-
-$$\frac{\partial S}{\partial a}=2\sum_{i=1}^{n}(a{x_i}^4+b{x_i}^3+c{x_i}^2-y_i{x_i}^2)=0$$
-
-$$\frac{\partial S}{\partial b}=2\sum_{i=1}^{n}(a{x_i}^3+b{x_i}^2+c{x_i}-y_i{x_i})=0$$
-
-$$\frac{\partial S}{\partial c}=2\sum_{i=1}^{n}(a{x_i}^2+b{x_i}+c-y_i)=0$$
-
-We can represent the above equations in matrix form: 
-$$
-\begin{bmatrix}
-    {x_i}^4 & {x_i}^3 & {x_i}^2 \\
-    {x_i}^3 & {x_i}^2 & {x_i} \\
-    {x_i}^2 & {x_i} & n \\
-\end{bmatrix}
-\begin{bmatrix}
-    a\\
-    b\\
-    c
-\end{bmatrix}
-=
-\begin{bmatrix}
-    y_i{x_i}^2\\
-    y_ix_i\\
-    y_i
-\end{bmatrix}
-$$
-
-Thus if m is the degree of the polynomial in question with n known data points, we have the generalize matrix:
-
-$$
-\begin{bmatrix}
-    \sum_{i=1}^{n}{x_i}^{2m}&\dots&\sum_{i=1}^{n}{x_i}^{m+2}&\sum_{i=1}^{n}{x_i}^{m+1}&\sum_{i=1}^{n}{x_i}^m\\
-    \vdots&\vdots&\vdots&\vdots&\vdots\\
-    \sum_{i=1}^{n}{x_i}^{m+2}&\dots&\sum_{i=1}^{n}{x_i}^{4}&\sum_{i=1}^{n}{x_i}^{3}&\sum_{i=1}^{n}{x_i}^2\\
-    \sum_{i=1}^{n}{x_i}^{m+1}&\dots&\sum_{i=1}^{n}{x_i}^{3}&\sum_{i=1}^{n}{x_i}^{2}&\sum_{i=1}^{n}{x_i}\\
-    \sum_{i=1}^{n}{x_i}^{m}&\dots&\sum_{i=1}^{n}{x_i}^{2}&\sum_{i=1}^{n}{x_i}&n\\
-\end{bmatrix}
-\begin{bmatrix}
-    a_0\\
-    a_1\\
-    a_2\\
-    ...\\
-    ...\\
-    a_m
-\end{bmatrix}
-=
-\begin{bmatrix}
-    \sum_{i=1}^{n}y_i{x_i}^m\\
-    \vdots\\
-    \sum_{i=1}^{n}y_i{x_i}^2\\
-    \sum_{i=1}^{n}y_i{x_i}\\
-    \sum_{i=1}^{n}y_i\\
-\end{bmatrix}
-$$
+![Screenshot (17)](https://user-images.githubusercontent.com/89173347/199647036-a7d6b562-6f88-4be4-b780-3287063fd974.png)
+![Screenshot (18)](https://user-images.githubusercontent.com/89173347/199647040-cd2fdd19-8a3b-4e44-8584-04c11aa02bac.png)
+![Screenshot (19)](https://user-images.githubusercontent.com/89173347/199647043-a4e51319-af8a-40e3-9b72-1c84dc9229ce.png)
+![Screenshot (20) - Copy](https://user-images.githubusercontent.com/89173347/199647924-ca331563-5ece-423f-b2ef-05166f44dead.png)
+![Screenshot (21) - Copy](https://user-images.githubusercontent.com/89173347/199647926-8d41a51c-1d72-4261-83ec-624ffb821c31.png)
+![Screenshot (22) - Copy](https://user-images.githubusercontent.com/89173347/199647929-e59eca4b-bb89-4b83-accf-c6aea62bec01.png)
+![Screenshot (23) - Copy](https://user-images.githubusercontent.com/89173347/199647930-5b1e8774-1e37-4695-bf56-4005187e7a3c.png)
+![Screenshot (24) - Copy](https://user-images.githubusercontent.com/89173347/199647932-78611fd2-87ed-42b8-9df9-9bbc3fe76cfc.png)
+![Screenshot (25) - Copy](https://user-images.githubusercontent.com/89173347/199647934-92fb7004-8da5-4c49-aa64-f2cddb7419eb.png)
+![Screenshot (26) - Copy](https://user-images.githubusercontent.com/89173347/199647935-0fb4e128-db79-4adc-88e0-e1667526d333.png)
+![Screenshot (27) - Copy](https://user-images.githubusercontent.com/89173347/199647938-2460f0a1-8128-4dcb-974d-f897c633d066.png)
+![Screenshot (28) - Copy](https://user-images.githubusercontent.com/89173347/199647939-39c75fc9-3a68-4545-956b-015a7e9468bc.png)
+![Screenshot (29) - Copy](https://user-images.githubusercontent.com/89173347/199647940-a85c2702-9f8e-4c59-8d6b-e91ba1b2866f.png)
+![Screenshot (30)](https://user-images.githubusercontent.com/89173347/199647944-9bef4e2d-8339-4a52-8143-216b14a19d1a.png)
+![Screenshot (31)](https://user-images.githubusercontent.com/89173347/199648034-d846ff57-5368-481a-b624-62d2a8f48af5.png)
