@@ -87,7 +87,7 @@ Julia sets, discovered by French mathematician Gaston Julia several decades befo
 Julia sets and the Mandelbrot set are closely related because you can obtain them through the same recursive formula, only with different sets of starting conditions. Instead of starting with $z=0$ while testing different complex numbers, we now set c as a fixed constant while z changes. While there’s only one Mandelbrot set, there are infinitely many Julia sets.
 
 | | Mandelbrot | Julia | 
-| --- | -- -| --- |
+| --- | --- | --- |
 | z | 0 | different candidates | 
 | c | different candidates | fixed |
 
