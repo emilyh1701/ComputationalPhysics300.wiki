@@ -75,6 +75,7 @@ plt.tight_layout() #used to automatically adjust subplot parameters to give spec
 plt.show()
 ```
 
+![image](https://user-images.githubusercontent.com/89173347/204728970-547cbe81-4e5a-4f97-8dd0-068dda8a5ddf.png)
 
     
 ![png](output_3_0.png)
