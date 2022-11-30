@@ -27,11 +27,9 @@ If we are trying to determine whether a given complex value results in a value g
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
-from numba import jit
 
 np.warnings.filterwarnings("ignore")
 
-@jit
 def complex_matrix(xmin, xmax, ymin, ymax, pixel_density):
     
     """This function creates complex matrix enclosed in rectangular area defined by four parameters"""
@@ -76,9 +74,6 @@ plt.show()
 ```
 
 ![image](https://user-images.githubusercontent.com/89173347/204728970-547cbe81-4e5a-4f97-8dd0-068dda8a5ddf.png)
-
-    
-![png](output_3_0.png)
     
 
 
@@ -140,7 +135,7 @@ if __name__ == "__main__":
     bitmap.show()
 ```
 
-![Screen%20Shot%202022-11-26%20at%209.13.05%20PM.png](attachment:Screen%20Shot%202022-11-26%20at%209.13.05%20PM.png)
+![image](https://user-images.githubusercontent.com/89173347/204729112-dfe83907-df3e-4416-ad4a-ea1ab2fd1e91.png)
 
 Sources: 
 
