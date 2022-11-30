@@ -56,7 +56,8 @@ def is_stable(c, num_iterations):
     z = 0
     for _ in range(num_iterations):
         z = z ** 2 + c #creates sequence. If abs(z) greater than two, sequence is unbounded
-    return abs(z) <= 2 #note that the modulus of a complex number is its distance (displacement) from zero, so abs(z) is used
+    #note that the modulus of a complex number is its distance (displacement) from zero, so abs(z) is used
+    return abs(z) <= 2 
 ```
 
 
