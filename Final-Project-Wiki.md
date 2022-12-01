@@ -2,7 +2,7 @@
 
 The Mandelbrot set's discovery first started with studies on Kleinian groups: A discrete subgroup $\Gamma$ of the group of all fractional-linear mappings of the extended complex plane $\bar C$ that acts properly discontinuous. 
 
-The Mandelbrot set, is a fractal, an infinitely ramified mathematical object that contains structure 
+The Mandelbrot set is a fractal, an infinitely ramified mathematical object that contains structure 
 within structure within structure. In 1980 Benoit Mandelbrot was the first to really create high-quality visualizations of the set.
 
 The definition of the Mandelbrot set is in terms of complex numbers as follows.
